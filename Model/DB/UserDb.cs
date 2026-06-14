@@ -1,4 +1,6 @@
-﻿using System;
+﻿using day07_3_WMS系统_Antd_UI.Service;
+using day07_3_WMS系统_Antd_UI.ServiceImpl;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -16,30 +18,36 @@ namespace day07_3_WMS系统_Antd_UI.Model.DB
         /// </summary>
         private static List<User> Users { get; set; }
 
+        private static IUserDataService _userDataService { get; set; } //用户数据服务接口 txt版本
+
         private UserDb()
         {
             Users = new List<User>();  //new 一个对象
+           
             InitUser(); //初始化
         }
 
 
         //实例化所有的用户
-        private static void InitUser()
+        private  static void InitUser()
         {
             //保存一个用户信息
-            User user1 = new User()
-            {
-                NickName = "管理员",
-                UserName = "admin",
-                PassWord = "123456",
-                Email = "1084057133@qq.com",
-                Phone = "17602924709",
-                UpdateTime = DateTime.Now,
-                CreateTime = DateTime.Now,
-                IsDetected = false,
-            };
+            //User user1 = new User()
+            //{
+            //    NickName = "管理员",
+            //    UserName = "admin",
+            //    PassWord = "123456",
+            //    Email = "1084057133@qq.com",
+            //    Phone = "17602924709",
+            //    UpdateTime = DateTime.Now,
+            //    CreateTime = DateTime.Now,
+            //    IsDetected = false,
+            //};
 
-            Users.Add(user1);//添加一个管理员用户
+            //Users.Add(user1);//添加一个管理员用户
+
+            _userDataService = new UserDataFileServiceImpl(); //注入
+            Users = _userDataService.GetUsersList(); //从txt文件中获取用户信息，来初始化用户对象
         }
 
         /// <summary>

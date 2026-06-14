@@ -11,6 +11,11 @@ namespace day07_3_WMS系统_Antd_UI
     public partial class FrmLogin : AntdUI.Window
     {
         private  IUserService _userService { get; set; } //面向接口编程，定义一个用户服务接口
+
+        /// <summary>
+        /// 用户数据服务接口
+        /// </summary>
+        private IUserDataService _userDataService { get; set; }
         public FrmLogin()
         {
             InitializeComponent();
@@ -24,6 +29,12 @@ namespace day07_3_WMS系统_Antd_UI
 
         private void FrmLogin_Load(object sender, EventArgs e)
         {
+
+            _userService = new UserServiceImpl(); // 面向接口编程，创建一个用户服务对象
+            //下面两行可以省略了，因为new UserServiceImpl的时候构造函数又new LocalUserSystemServiceImpl,它又new UserDataFileServiceImpl,层层调用
+            //_userDataService = new UserDataFileServiceImpl(); // 注入
+            //_userDataService.GetUsersList();  //返回拿到的用户信息
+
             // 让用户名文本框默认获取焦距
             txt_UserName.Focus();
             // 窗体加载之前，登录按钮是无法点击的 ;只有账号、密码都输入了内容，且长度符合要求，登录按钮才能起作用
@@ -142,13 +153,16 @@ namespace day07_3_WMS系统_Antd_UI
 
             if (success)
             {
+                Notification.success(this, "登录成功", resultMsg, TAlignFrom.TR); //
+                MessageBox.Show("登录成功");
+
                 //记住我的功能不用管，后面自己写
                 //if (ckRememberMe.Checked)
                 //    Digher.SaveRememberMe(username, password);
                 //else
                 //    Digher.ClearRememberMe();
-
-                Notification.success(this, "登录成功", resultMsg, TAlignFrom.TR); //
+                //Thread.Sleep(2000);
+               
                 Thread.Sleep(2000); //登录成功后停顿1秒钟，给用户一个提示的时间                                                             
                 //隐藏窗体先注释掉
                 //Hide();

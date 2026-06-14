@@ -37,6 +37,7 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
         这里有用到user和userDb，user是一个用户的数据，在进行传输。而userDb是一个存储用户数据的地方，里面有一个List<User>来保存所有的用户信息。
          */
 
+        private IUserDataService userDataService { get; set; }
 
         /*
          LocalUserSystemServiceImpl 的作用：
@@ -64,6 +65,8 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
 
             // 原来的代码现在由于是单例设计模式了，无法new 对象
             userList = UserDb.GetUserDb(); //通过UserDb的静态方法GetUserDb来获取用户数据，这样就可以通过userList来操作用户数据了。
+
+            userDataService = new UserDataFileServiceImpl();  //注入
         }
 
 
@@ -100,7 +103,8 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
         {
             userList.Add(user); //将用户添加到用户列表中
             //TODO:这里还需要保存到txt文件中，来实现数据的持久化
-
+            //本地数据持久化
+            userDataService.SaveUser(user);  //在txt文件里面也保持user信息
         }
 
         /// <summary>

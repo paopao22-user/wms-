@@ -8,7 +8,10 @@ namespace day07_3_WMS系统_Antd_UI.Model
 {
     public class BaseEntity
     {
-        public int Id { get; set; }
+        public string Id { get; set; }
+
+        public long NumericId { get; set; }
+
 
 
         /// <summary>

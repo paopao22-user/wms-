@@ -36,3 +36,4 @@ C:\Visual studio\c#\day01learn\day07-3-WMS系统-Antd_UI\bin\Debug\net8.0-window
 C:\Visual studio\c#\day01learn\day07-3-WMS系统-Antd_UI\bin\Debug\net8.0-windows\Microsoft.Extensions.Options.dll
 C:\Visual studio\c#\day01learn\day07-3-WMS系统-Antd_UI\bin\Debug\net8.0-windows\Microsoft.Extensions.Options.ConfigurationExtensions.dll
 C:\Visual studio\c#\day01learn\day07-3-WMS系统-Antd_UI\bin\Debug\net8.0-windows\Microsoft.Extensions.Primitives.dll
+C:\Visual studio\c#\day01learn\day07-3-WMS系统-Antd_UI\obj\Debug\net8.0-windows\day07_3_WMS系统_Antd_UI.Ui.Main.FrmHome.resources
