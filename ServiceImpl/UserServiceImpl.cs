@@ -1,5 +1,6 @@
 ﻿using day07_3_WMS系统_Antd_UI.Model;
 using day07_3_WMS系统_Antd_UI.Model.DB;
+using day07_3_WMS系统_Antd_UI.Model.GlobalInfo;
 using day07_3_WMS系统_Antd_UI.Service;
 using day07_3_WMS系统_Antd_UI.Utils;
 using Microsoft.VisualBasic.Logging;
@@ -59,10 +60,18 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
             //    return true;
             //}
 
-            foreach(var item in localUserSystemService.GetAllLocalUser()) //调用本地用户系统服务的获取所有用户方法来获取用户数据
+            //存储没有加密的密码到全局变量里，供其他窗体使用
+            GlobalUser.Password = user.PassWord;
+            //对密码进行MD5加密
+            user.PassWord = MD5Util.GetMD5(user.PassWord); //对密码进行MD5加密，来保护用户的隐私安全
+
+            foreach (var item in localUserSystemService.GetAllLocalUser()) //调用本地用户系统服务的获取所有用户方法来获取用户数据
             {
                 if (item.UserName == user.UserName && item.PassWord == user.PassWord) //如果输入的用户名和密码与某个用户的数据匹配，则登录成功
                 {
+                    //登录成功后，我们可以将用户id存储在全局变量里，供其他窗体使用
+                    GlobalUser.Id = item.Id; //将用户id存储在全局变量里，供其他窗体使用
+
                     return true;
                 }
             }
@@ -100,6 +109,9 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
                 }
                 
             }
+
+            //对密码进行MD5加密
+            user.PassWord = MD5Util.GetMD5(user.PassWord); //对密码进行MD5加密，来保护用户的隐私安全
 
 
 

@@ -1,11 +1,17 @@
 {
   "version": 2,
-  "dgSpecHash": "JCBPLHqyNOA=",
+  "dgSpecHash": "ke5SvhCIJPM=",
   "success": true,
   "projectFilePath": "C:\\Visual studio\\c#\\day01learn\\day07-3-WMS系统-Antd_UI\\day07-3-WMS系统-Antd_UI.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\郭志正\\.nuget\\packages\\antdui\\2.4.0\\antdui.2.4.0.nupkg.sha512",
+    "C:\\Users\\郭志正\\.nuget\\packages\\harfbuzzsharp\\8.3.1.1\\harfbuzzsharp.8.3.1.1.nupkg.sha512",
+    "C:\\Users\\郭志正\\.nuget\\packages\\harfbuzzsharp.nativeassets.macos\\8.3.1.1\\harfbuzzsharp.nativeassets.macos.8.3.1.1.nupkg.sha512",
+    "C:\\Users\\郭志正\\.nuget\\packages\\harfbuzzsharp.nativeassets.win32\\8.3.1.1\\harfbuzzsharp.nativeassets.win32.8.3.1.1.nupkg.sha512",
     "C:\\Users\\郭志正\\.nuget\\packages\\karambolo.extensions.logging.file\\4.1.0\\karambolo.extensions.logging.file.4.1.0.nupkg.sha512",
+    "C:\\Users\\郭志正\\.nuget\\packages\\livechartscore\\2.0.4\\livechartscore.2.0.4.nupkg.sha512",
+    "C:\\Users\\郭志正\\.nuget\\packages\\livechartscore.skiasharpview\\2.0.4\\livechartscore.skiasharpview.2.0.4.nupkg.sha512",
+    "C:\\Users\\郭志正\\.nuget\\packages\\livechartscore.skiasharpview.winforms\\2.0.4\\livechartscore.skiasharpview.winforms.2.0.4.nupkg.sha512",
     "C:\\Users\\郭志正\\.nuget\\packages\\microsoft.extensions.configuration\\8.0.0\\microsoft.extensions.configuration.8.0.0.nupkg.sha512",
     "C:\\Users\\郭志正\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\8.0.0\\microsoft.extensions.configuration.abstractions.8.0.0.nupkg.sha512",
     "C:\\Users\\郭志正\\.nuget\\packages\\microsoft.extensions.configuration.binder\\8.0.2\\microsoft.extensions.configuration.binder.8.0.2.nupkg.sha512",
@@ -21,10 +27,55 @@
     "C:\\Users\\郭志正\\.nuget\\packages\\microsoft.extensions.options\\8.0.2\\microsoft.extensions.options.8.0.2.nupkg.sha512",
     "C:\\Users\\郭志正\\.nuget\\packages\\microsoft.extensions.options.configurationextensions\\8.0.0\\microsoft.extensions.options.configurationextensions.8.0.0.nupkg.sha512",
     "C:\\Users\\郭志正\\.nuget\\packages\\microsoft.extensions.primitives\\8.0.0\\microsoft.extensions.primitives.8.0.0.nupkg.sha512",
+    "C:\\Users\\郭志正\\.nuget\\packages\\opentk\\3.1.0\\opentk.3.1.0.nupkg.sha512",
+    "C:\\Users\\郭志正\\.nuget\\packages\\opentk.glcontrol\\3.1.0\\opentk.glcontrol.3.1.0.nupkg.sha512",
+    "C:\\Users\\郭志正\\.nuget\\packages\\skiasharp\\3.119.0\\skiasharp.3.119.0.nupkg.sha512",
+    "C:\\Users\\郭志正\\.nuget\\packages\\skiasharp.harfbuzz\\3.119.0\\skiasharp.harfbuzz.3.119.0.nupkg.sha512",
+    "C:\\Users\\郭志正\\.nuget\\packages\\skiasharp.nativeassets.macos\\3.119.0\\skiasharp.nativeassets.macos.3.119.0.nupkg.sha512",
+    "C:\\Users\\郭志正\\.nuget\\packages\\skiasharp.nativeassets.win32\\3.119.0\\skiasharp.nativeassets.win32.3.119.0.nupkg.sha512",
+    "C:\\Users\\郭志正\\.nuget\\packages\\skiasharp.views.desktop.common\\3.119.0\\skiasharp.views.desktop.common.3.119.0.nupkg.sha512",
+    "C:\\Users\\郭志正\\.nuget\\packages\\skiasharp.views.windowsforms\\3.119.0\\skiasharp.views.windowsforms.3.119.0.nupkg.sha512",
     "C:\\Users\\郭志正\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.26\\microsoft.windowsdesktop.app.ref.8.0.26.nupkg.sha512",
     "C:\\Users\\郭志正\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.26\\microsoft.netcore.app.ref.8.0.26.nupkg.sha512",
     "C:\\Users\\郭志正\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.26\\microsoft.aspnetcore.app.ref.8.0.26.nupkg.sha512",
     "C:\\Users\\郭志正\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.26\\microsoft.netcore.app.host.win-x64.8.0.26.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1701",
+      "level": "Warning",
+      "message": "已使用“.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1”而不是项目目标框架“net8.0-windows7.0”还原包“OpenTK 3.1.0”。此包可能与项目不完全兼容。",
+      "projectPath": "C:\\Visual studio\\c#\\day01learn\\day07-3-WMS系统-Antd_UI\\day07-3-WMS系统-Antd_UI.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Visual studio\\c#\\day01learn\\day07-3-WMS系统-Antd_UI\\day07-3-WMS系统-Antd_UI.csproj",
+      "libraryId": "OpenTK",
+      "targetGraphs": [
+        "net8.0-windows"
+      ]
+    },
+    {
+      "code": "NU1701",
+      "level": "Warning",
+      "message": "已使用“.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1”而不是项目目标框架“net8.0-windows7.0”还原包“OpenTK.GLControl 3.1.0”。此包可能与项目不完全兼容。",
+      "projectPath": "C:\\Visual studio\\c#\\day01learn\\day07-3-WMS系统-Antd_UI\\day07-3-WMS系统-Antd_UI.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Visual studio\\c#\\day01learn\\day07-3-WMS系统-Antd_UI\\day07-3-WMS系统-Antd_UI.csproj",
+      "libraryId": "OpenTK.GLControl",
+      "targetGraphs": [
+        "net8.0-windows"
+      ]
+    },
+    {
+      "code": "NU1701",
+      "level": "Warning",
+      "message": "已使用“.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1”而不是项目目标框架“net8.0-windows7.0”还原包“SkiaSharp.Views.WindowsForms 3.119.0”。此包可能与项目不完全兼容。",
+      "projectPath": "C:\\Visual studio\\c#\\day01learn\\day07-3-WMS系统-Antd_UI\\day07-3-WMS系统-Antd_UI.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Visual studio\\c#\\day01learn\\day07-3-WMS系统-Antd_UI\\day07-3-WMS系统-Antd_UI.csproj",
+      "libraryId": "SkiaSharp.Views.WindowsForms",
+      "targetGraphs": [
+        "net8.0-windows"
+      ]
+    }
+  ]
 }

@@ -13,6 +13,7 @@ namespace day07_3_WMS系统_Antd_UI
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
+            //Application.Run(new FrmHome());  //运行FrmHome窗体
 
 
             //模态窗体：在当前窗体未关闭之前，用户无法操作其他窗体
@@ -21,7 +22,7 @@ namespace day07_3_WMS系统_Antd_UI
 
             //打开登录窗体
             FrmLogin frmLogin = new FrmLogin();
-            
+
             DialogResult result = frmLogin.ShowDialog();
 
             //处理2个窗体让其不要同时打开的方法

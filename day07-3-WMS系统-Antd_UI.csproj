@@ -12,6 +12,7 @@
   <ItemGroup>
     <PackageReference Include="AntdUI" Version="2.4.0" />
     <PackageReference Include="Karambolo.Extensions.Logging.File" Version="4.1.0" />
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.WinForms" Version="2.0.4" />
     <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.1" />
     <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="8.0.1" />
   </ItemGroup>

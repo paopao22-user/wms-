@@ -23,7 +23,8 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
         public FrmHome()
         {
             InitializeComponent();
-            LoadDashboardData();
+            // 旧版首页图表是通过 Panel.Paint 手绘出来的；准备改用 LiveCharts 后，先停用旧刷新入口。
+            // LoadDashboardData();
             SetProfileEditorVisible(false);
         }
 
@@ -32,17 +33,20 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
         private void LoadDashboardData()
         {
             // 主动刷新图表区域，让 Paint 事件重新绘制。
-            pnlMonthlyChart.Invalidate();
-            pnlCategoryChart.Invalidate();
-            pnlTrendChart.Invalidate();
-            pnlAlertChart.Invalidate();
+            // 旧版手绘图表刷新逻辑已停用，后续这里可以改成初始化 LiveCharts 的入口。
+            // pnlMonthlyChart.Invalidate();
+            // pnlCategoryChart.Invalidate();
+            // pnlTrendChart.Invalidate();
+            // pnlAlertChart.Invalidate();
         }
 
         // 保存资料按钮：当前页面只做首页展示，先给用户一个明确提示。
         private void btnSaveProfile_Click(object sender, EventArgs e)
         {
-            AntdUI.Notification.success(this, "保存成功", "管理员资料已保存到当前页面。", AntdUI.TAlignFrom.TR);
-            SetProfileEditorVisible(false);
+            //AntdUI.Notification.success(this, "保存成功", "管理员资料已保存到当前页面。", AntdUI.TAlignFrom.TR);
+            //SetProfileEditorVisible(false);
+
+            //进入首页保持用户的信息
         }
 
         // 点击“编辑资料”时展开或隐藏手机号、邮箱、部门输入区。
@@ -65,11 +69,25 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             txt_NickName.Visible = visible;
             btnSaveProfile.Visible = visible;
 
-            pnlProfile.Height = visible ? 190 : 106;
+            pnlProfile.Height = visible ? 174 : 106;
             lblEditTip.Text = visible ? "收起资料" : "编辑资料";
         }
 
+        /// <summary>
+        /// FrmHome 加载时的事件处理器
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void FrmHome_Load(object sender, EventArgs e)
+        {
+            //进入首页加载用户的信息和图表数据
+            //怎么拿到这些用户数据呢？？登录成功时个人信息展示在这个页面，怎么拿到这些信息
+            //方案1：GlobalUser.cs里面可以拿到Id和Password,通过id拿到用户的其他信息
+        }
+
         // 绘制“月度入库/出库对比”柱状图。
+        // 旧版 Panel.Paint 手绘图表代码已停用，保留源码方便后续对照迁移到 LiveCharts。
+#if false
         private void pnlMonthlyChart_Paint(object sender, PaintEventArgs e)
         {
             var data = Digher.GetChartMonthlyComparison();
@@ -252,5 +270,6 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             graphics.FillRectangle(secondBrush, x + 58, y + 4, 10, 10);
             graphics.DrawString(secondText, Font, textBrush, x + 72, y);
         }
+#endif
     }
 }

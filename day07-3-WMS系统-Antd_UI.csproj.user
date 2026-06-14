@@ -13,5 +13,17 @@
     <Compile Update="Ui\Main\FrmRegister.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="UserControls\MyUserControl1.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserControls\MyUserControl2.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserControls\MyUserControl3.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserControls\MyUserControl4.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
   </ItemGroup>
 </Project>

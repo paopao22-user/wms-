@@ -39,10 +39,18 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             pnlRoot = new Panel();
             pnlCharts = new TableLayoutPanel();
             pnlMonthlyChart = new Panel();
+            myUserControl11 = new day07_3_WMS系统_Antd_UI.UserControls.MyUserControl1();
             pnlCategoryChart = new Panel();
+            myUserControl21 = new day07_3_WMS系统_Antd_UI.UserControls.MyUserControl2();
             pnlTrendChart = new Panel();
+            myUserControl31 = new day07_3_WMS系统_Antd_UI.UserControls.MyUserControl3();
             pnlAlertChart = new Panel();
+            myUserControl41 = new day07_3_WMS系统_Antd_UI.UserControls.MyUserControl4();
             pnlProfile = new Panel();
+            txt_PassWord = new AntdUI.Input();
+            lbl_PassWord = new Label();
+            txt_UserName = new AntdUI.Input();
+            lbl_UserName = new Label();
             lblEditTip = new Label();
             btnSaveProfile = new AntdUI.Button();
             txt_Phone = new AntdUI.Input();
@@ -55,12 +63,12 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             lblAdmin = new Label();
             pnlAvatar = new Panel();
             lblAvatar = new Label();
-            txt_UserName = new AntdUI.Input();
-            lbl_UserName = new Label();
-            txt_PassWord = new AntdUI.Input();
-            lbl_PassWord = new Label();
             pnlRoot.SuspendLayout();
             pnlCharts.SuspendLayout();
+            pnlMonthlyChart.SuspendLayout();
+            pnlCategoryChart.SuspendLayout();
+            pnlTrendChart.SuspendLayout();
+            pnlAlertChart.SuspendLayout();
             pnlProfile.SuspendLayout();
             pnlAvatar.SuspendLayout();
             SuspendLayout();
@@ -72,10 +80,10 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             pnlRoot.Controls.Add(pnlProfile);
             pnlRoot.Dock = DockStyle.Fill;
             pnlRoot.Location = new Point(0, 0);
-            pnlRoot.Margin = new Padding(4, 4, 4, 4);
+            pnlRoot.Margin = new Padding(4);
             pnlRoot.Name = "pnlRoot";
-            pnlRoot.Padding = new Padding(36, 28, 36, 28);
-            pnlRoot.Size = new Size(1409, 839);
+            pnlRoot.Padding = new Padding(28, 20, 28, 20);
+            pnlRoot.Size = new Size(1200, 620);
             pnlRoot.TabIndex = 0;
             // 
             // pnlCharts
@@ -87,63 +95,91 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             pnlCharts.Controls.Add(pnlCategoryChart, 1, 0);
             pnlCharts.Controls.Add(pnlTrendChart, 0, 1);
             pnlCharts.Controls.Add(pnlAlertChart, 1, 1);
-            pnlCharts.Dock = DockStyle.Fill;
-            pnlCharts.Location = new Point(36, 252);
-            pnlCharts.Margin = new Padding(4, 4, 4, 4);
+            pnlCharts.Dock = DockStyle.Top;
+            pnlCharts.Location = new Point(28, 194);
+            pnlCharts.Margin = new Padding(4);
             pnlCharts.Name = "pnlCharts";
             pnlCharts.RowCount = 2;
             pnlCharts.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             pnlCharts.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            pnlCharts.Size = new Size(1337, 559);
+            pnlCharts.Size = new Size(1144, 360);
             pnlCharts.TabIndex = 1;
             // 
             // pnlMonthlyChart
             // 
             pnlMonthlyChart.BackColor = Color.White;
             pnlMonthlyChart.BorderStyle = BorderStyle.FixedSingle;
+            pnlMonthlyChart.Controls.Add(myUserControl11);
             pnlMonthlyChart.Dock = DockStyle.Fill;
             pnlMonthlyChart.Location = new Point(0, 0);
-            pnlMonthlyChart.Margin = new Padding(0, 0, 13, 12);
+            pnlMonthlyChart.Margin = new Padding(0, 0, 8, 8);
             pnlMonthlyChart.Name = "pnlMonthlyChart";
-            pnlMonthlyChart.Size = new Size(655, 267);
+            pnlMonthlyChart.Size = new Size(564, 172);
             pnlMonthlyChart.TabIndex = 0;
-            pnlMonthlyChart.Paint += pnlMonthlyChart_Paint;
+            // 
+            // myUserControl11
+            // 
+            myUserControl11.Location = new Point(-1, 6);
+            myUserControl11.Name = "myUserControl11";
+            myUserControl11.Size = new Size(560, 154);
+            myUserControl11.TabIndex = 0;
             // 
             // pnlCategoryChart
             // 
             pnlCategoryChart.BackColor = Color.White;
             pnlCategoryChart.BorderStyle = BorderStyle.FixedSingle;
+            pnlCategoryChart.Controls.Add(myUserControl21);
             pnlCategoryChart.Dock = DockStyle.Fill;
-            pnlCategoryChart.Location = new Point(681, 0);
-            pnlCategoryChart.Margin = new Padding(13, 0, 0, 12);
+            pnlCategoryChart.Location = new Point(580, 0);
+            pnlCategoryChart.Margin = new Padding(8, 0, 0, 8);
             pnlCategoryChart.Name = "pnlCategoryChart";
-            pnlCategoryChart.Size = new Size(656, 267);
+            pnlCategoryChart.Size = new Size(564, 172);
             pnlCategoryChart.TabIndex = 1;
-            pnlCategoryChart.Paint += pnlCategoryChart_Paint;
+            // 
+            // myUserControl21
+            // 
+            myUserControl21.Location = new Point(3, 4);
+            myUserControl21.Name = "myUserControl21";
+            myUserControl21.Size = new Size(556, 156);
+            myUserControl21.TabIndex = 0;
             // 
             // pnlTrendChart
             // 
             pnlTrendChart.BackColor = Color.White;
             pnlTrendChart.BorderStyle = BorderStyle.FixedSingle;
+            pnlTrendChart.Controls.Add(myUserControl31);
             pnlTrendChart.Dock = DockStyle.Fill;
-            pnlTrendChart.Location = new Point(0, 291);
-            pnlTrendChart.Margin = new Padding(0, 12, 13, 0);
+            pnlTrendChart.Location = new Point(0, 188);
+            pnlTrendChart.Margin = new Padding(0, 8, 8, 0);
             pnlTrendChart.Name = "pnlTrendChart";
-            pnlTrendChart.Size = new Size(655, 268);
+            pnlTrendChart.Size = new Size(564, 172);
             pnlTrendChart.TabIndex = 2;
-            pnlTrendChart.Paint += pnlTrendChart_Paint;
+            // 
+            // myUserControl31
+            // 
+            myUserControl31.Location = new Point(3, -6);
+            myUserControl31.Name = "myUserControl31";
+            myUserControl31.Size = new Size(556, 173);
+            myUserControl31.TabIndex = 0;
             // 
             // pnlAlertChart
             // 
             pnlAlertChart.BackColor = Color.White;
             pnlAlertChart.BorderStyle = BorderStyle.FixedSingle;
+            pnlAlertChart.Controls.Add(myUserControl41);
             pnlAlertChart.Dock = DockStyle.Fill;
-            pnlAlertChart.Location = new Point(681, 291);
-            pnlAlertChart.Margin = new Padding(13, 12, 0, 0);
+            pnlAlertChart.Location = new Point(580, 188);
+            pnlAlertChart.Margin = new Padding(8, 8, 0, 0);
             pnlAlertChart.Name = "pnlAlertChart";
-            pnlAlertChart.Size = new Size(656, 268);
+            pnlAlertChart.Size = new Size(564, 172);
             pnlAlertChart.TabIndex = 3;
-            pnlAlertChart.Paint += pnlAlertChart_Paint;
+            // 
+            // myUserControl41
+            // 
+            myUserControl41.Location = new Point(-1, 3);
+            myUserControl41.Name = "myUserControl41";
+            myUserControl41.Size = new Size(560, 164);
+            myUserControl41.TabIndex = 0;
             // 
             // pnlProfile
             // 
@@ -163,11 +199,52 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             pnlProfile.Controls.Add(lblAdmin);
             pnlProfile.Controls.Add(pnlAvatar);
             pnlProfile.Dock = DockStyle.Top;
-            pnlProfile.Location = new Point(36, 28);
-            pnlProfile.Margin = new Padding(4, 4, 4, 4);
+            pnlProfile.Location = new Point(28, 20);
+            pnlProfile.Margin = new Padding(4);
             pnlProfile.Name = "pnlProfile";
-            pnlProfile.Size = new Size(1337, 224);
+            pnlProfile.Size = new Size(1144, 174);
             pnlProfile.TabIndex = 0;
+            // 
+            // txt_PassWord
+            // 
+            txt_PassWord.Location = new Point(468, 94);
+            txt_PassWord.Margin = new Padding(4);
+            txt_PassWord.Name = "txt_PassWord";
+            txt_PassWord.PlaceholderText = "请输入密码";
+            txt_PassWord.Size = new Size(240, 36);
+            txt_PassWord.TabIndex = 14;
+            // 
+            // lbl_PassWord
+            // 
+            lbl_PassWord.AutoSize = true;
+            lbl_PassWord.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Bold);
+            lbl_PassWord.Location = new Point(410, 100);
+            lbl_PassWord.Margin = new Padding(4, 0, 4, 0);
+            lbl_PassWord.Name = "lbl_PassWord";
+            lbl_PassWord.Size = new Size(72, 27);
+            lbl_PassWord.TabIndex = 13;
+            lbl_PassWord.Text = "密码：";
+            // 
+            // txt_UserName
+            // 
+            txt_UserName.Enabled = false;
+            txt_UserName.Location = new Point(120, 136);
+            txt_UserName.Margin = new Padding(4);
+            txt_UserName.Name = "txt_UserName";
+            txt_UserName.PlaceholderText = "请输入账号";
+            txt_UserName.Size = new Size(240, 36);
+            txt_UserName.TabIndex = 12;
+            // 
+            // lbl_UserName
+            // 
+            lbl_UserName.AutoSize = true;
+            lbl_UserName.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Bold);
+            lbl_UserName.Location = new Point(48, 142);
+            lbl_UserName.Margin = new Padding(4, 0, 4, 0);
+            lbl_UserName.Name = "lbl_UserName";
+            lbl_UserName.Size = new Size(72, 27);
+            lbl_UserName.TabIndex = 11;
+            lbl_UserName.Text = "账号：";
             // 
             // lblEditTip
             // 
@@ -175,7 +252,7 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             lblEditTip.Cursor = Cursors.Hand;
             lblEditTip.Font = new Font("Microsoft YaHei UI", 10F);
             lblEditTip.ForeColor = Color.FromArgb(24, 144, 255);
-            lblEditTip.Location = new Point(1183, 28);
+            lblEditTip.Location = new Point(1020, 24);
             lblEditTip.Margin = new Padding(4, 0, 4, 0);
             lblEditTip.Name = "lblEditTip";
             lblEditTip.Size = new Size(78, 23);
@@ -186,11 +263,11 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             // btnSaveProfile
             // 
             btnSaveProfile.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Bold);
-            btnSaveProfile.Location = new Point(1157, 127);
-            btnSaveProfile.Margin = new Padding(4, 4, 4, 4);
+            btnSaveProfile.Location = new Point(1030, 116);
+            btnSaveProfile.Margin = new Padding(4);
             btnSaveProfile.Name = "btnSaveProfile";
             btnSaveProfile.Radius = 8;
-            btnSaveProfile.Size = new Size(144, 45);
+            btnSaveProfile.Size = new Size(110, 40);
             btnSaveProfile.TabIndex = 9;
             btnSaveProfile.Text = "保存修改";
             btnSaveProfile.Type = AntdUI.TTypeMini.Primary;
@@ -198,18 +275,18 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             // 
             // txt_Phone
             // 
-            txt_Phone.Location = new Point(900, 114);
-            txt_Phone.Margin = new Padding(4, 4, 4, 4);
+            txt_Phone.Location = new Point(824, 94);
+            txt_Phone.Margin = new Padding(4);
             txt_Phone.Name = "txt_Phone";
             txt_Phone.PlaceholderText = "请输入手机号";
-            txt_Phone.Size = new Size(231, 38);
+            txt_Phone.Size = new Size(190, 36);
             txt_Phone.TabIndex = 8;
             // 
             // lbl_Phone
             // 
             lbl_Phone.AutoSize = true;
             lbl_Phone.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Bold);
-            lbl_Phone.Location = new Point(818, 125);
+            lbl_Phone.Location = new Point(750, 100);
             lbl_Phone.Margin = new Padding(4, 0, 4, 0);
             lbl_Phone.Name = "lbl_Phone";
             lbl_Phone.Size = new Size(74, 26);
@@ -218,18 +295,18 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             // 
             // txt_Email
             // 
-            txt_Email.Location = new Point(526, 182);
-            txt_Email.Margin = new Padding(4, 4, 4, 4);
+            txt_Email.Location = new Point(468, 136);
+            txt_Email.Margin = new Padding(4);
             txt_Email.Name = "txt_Email";
             txt_Email.PlaceholderText = "请输入邮箱";
-            txt_Email.Size = new Size(231, 38);
+            txt_Email.Size = new Size(240, 36);
             txt_Email.TabIndex = 6;
             // 
             // lbl_Email
             // 
             lbl_Email.AutoSize = true;
             lbl_Email.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Bold);
-            lbl_Email.Location = new Point(453, 188);
+            lbl_Email.Location = new Point(410, 142);
             lbl_Email.Margin = new Padding(4, 0, 4, 0);
             lbl_Email.Name = "lbl_Email";
             lbl_Email.Size = new Size(55, 26);
@@ -238,18 +315,18 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             // 
             // txt_NickName
             // 
-            txt_NickName.Location = new Point(133, 125);
-            txt_NickName.Margin = new Padding(4, 4, 4, 4);
+            txt_NickName.Location = new Point(120, 94);
+            txt_NickName.Margin = new Padding(4);
             txt_NickName.Name = "txt_NickName";
             txt_NickName.PlaceholderText = "请输入匿名";
-            txt_NickName.Size = new Size(283, 40);
+            txt_NickName.Size = new Size(240, 36);
             txt_NickName.TabIndex = 4;
             // 
             // lbl_NickName
             // 
             lbl_NickName.AutoSize = true;
             lbl_NickName.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Bold);
-            lbl_NickName.Location = new Point(53, 132);
+            lbl_NickName.Location = new Point(48, 100);
             lbl_NickName.Margin = new Padding(4, 0, 4, 0);
             lbl_NickName.Name = "lbl_NickName";
             lbl_NickName.Size = new Size(72, 27);
@@ -261,7 +338,7 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             lblRole.AutoSize = true;
             lblRole.Font = new Font("Microsoft YaHei UI", 10F);
             lblRole.ForeColor = Color.FromArgb(145, 145, 145);
-            lblRole.Location = new Point(173, 73);
+            lblRole.Location = new Point(140, 63);
             lblRole.Margin = new Padding(4, 0, 4, 0);
             lblRole.Name = "lblRole";
             lblRole.Size = new Size(95, 23);
@@ -273,7 +350,7 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             lblAdmin.AutoSize = true;
             lblAdmin.Font = new Font("Microsoft YaHei UI", 22F, FontStyle.Bold);
             lblAdmin.ForeColor = Color.FromArgb(31, 41, 55);
-            lblAdmin.Location = new Point(164, 21);
+            lblAdmin.Location = new Point(136, 14);
             lblAdmin.Margin = new Padding(4, 0, 4, 0);
             lblAdmin.Name = "lblAdmin";
             lblAdmin.Size = new Size(146, 50);
@@ -284,10 +361,10 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             // 
             pnlAvatar.BackColor = Color.FromArgb(24, 144, 255);
             pnlAvatar.Controls.Add(lblAvatar);
-            pnlAvatar.Location = new Point(72, 21);
-            pnlAvatar.Margin = new Padding(4, 4, 4, 4);
+            pnlAvatar.Location = new Point(48, 18);
+            pnlAvatar.Margin = new Padding(4);
             pnlAvatar.Name = "pnlAvatar";
-            pnlAvatar.Size = new Size(93, 85);
+            pnlAvatar.Size = new Size(76, 70);
             pnlAvatar.TabIndex = 0;
             // 
             // lblAvatar
@@ -298,65 +375,30 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             lblAvatar.Location = new Point(0, 0);
             lblAvatar.Margin = new Padding(4, 0, 4, 0);
             lblAvatar.Name = "lblAvatar";
-            lblAvatar.Size = new Size(93, 85);
+            lblAvatar.Size = new Size(76, 70);
             lblAvatar.TabIndex = 0;
             lblAvatar.Text = "A";
             lblAvatar.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // txt_UserName
-            // 
-            txt_UserName.Location = new Point(133, 180);
-            txt_UserName.Margin = new Padding(4);
-            txt_UserName.Name = "txt_UserName";
-            txt_UserName.PlaceholderText = "请输入账号";
-            txt_UserName.Size = new Size(283, 40);
-            txt_UserName.TabIndex = 12;
-            // 
-            // lbl_UserName
-            // 
-            lbl_UserName.AutoSize = true;
-            lbl_UserName.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Bold);
-            lbl_UserName.Location = new Point(53, 187);
-            lbl_UserName.Margin = new Padding(4, 0, 4, 0);
-            lbl_UserName.Name = "lbl_UserName";
-            lbl_UserName.Size = new Size(72, 27);
-            lbl_UserName.TabIndex = 11;
-            lbl_UserName.Text = "账号：";
-            // 
-            // txt_PassWord
-            // 
-            txt_PassWord.Location = new Point(515, 119);
-            txt_PassWord.Margin = new Padding(4);
-            txt_PassWord.Name = "txt_PassWord";
-            txt_PassWord.PlaceholderText = "请输入密码";
-            txt_PassWord.Size = new Size(283, 40);
-            txt_PassWord.TabIndex = 14;
-            // 
-            // lbl_PassWord
-            // 
-            lbl_PassWord.AutoSize = true;
-            lbl_PassWord.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Bold);
-            lbl_PassWord.Location = new Point(453, 125);
-            lbl_PassWord.Margin = new Padding(4, 0, 4, 0);
-            lbl_PassWord.Name = "lbl_PassWord";
-            lbl_PassWord.Size = new Size(72, 27);
-            lbl_PassWord.TabIndex = 13;
-            lbl_PassWord.Text = "密码：";
             // 
             // FrmHome
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(1409, 839);
+            ClientSize = new Size(1200, 620);
             Controls.Add(pnlRoot);
-            Margin = new Padding(4, 4, 4, 4);
-            MinimumSize = new Size(1281, 792);
+            Margin = new Padding(4);
+            MinimumSize = new Size(1000, 600);
             Name = "FrmHome";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "WMS首页数据看板";
+            Load += FrmHome_Load;
             pnlRoot.ResumeLayout(false);
             pnlCharts.ResumeLayout(false);
+            pnlMonthlyChart.ResumeLayout(false);
+            pnlCategoryChart.ResumeLayout(false);
+            pnlTrendChart.ResumeLayout(false);
+            pnlAlertChart.ResumeLayout(false);
             pnlProfile.ResumeLayout(false);
             pnlProfile.PerformLayout();
             pnlAvatar.ResumeLayout(false);
@@ -388,5 +430,9 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
         private Label lbl_PassWord;
         private AntdUI.Input txt_UserName;
         private Label lbl_UserName;
+        private UserControls.MyUserControl1 myUserControl11;
+        private UserControls.MyUserControl2 myUserControl21;
+        private UserControls.MyUserControl3 myUserControl31;
+        private UserControls.MyUserControl4 myUserControl41;
     }
 }
