@@ -26,14 +26,28 @@ namespace day07_3_WMS系统_Antd_UI.Service
         public List<User> GetUsersList();
 
 
-        ///// <summary>
-        ///// 通过用户id来更新用户信息
-        ///// </summary>
-        //public void UpdateUserById();
+        /// <summary>
+        /// 通过用户id来获取用户信息
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public User GetUserById(string id);
 
-        ///// <summary>
-        ///// 通过用户id来删除用户信息
-        ///// </summary>
-        //public void DeleteUserById();
+
+        /// <summary>
+        /// 通过用户id来更新用户信息
+        /// </summary>
+        public bool UpdateUserById(string id, User user);
+
+        /// <summary>
+        /// 通过用户id来删除用户信息
+        /// </summary>
+        public void DeleteUserById();
+
+
+        /// <summary>
+        /// 删除所有的用户信息
+        /// </summary>
+        public void DeleteUserList();
     }
 }

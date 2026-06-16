@@ -1,4 +1,5 @@
-﻿using System;
+﻿using day07_3_WMS系统_Antd_UI.Constants;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
@@ -11,7 +12,10 @@ namespace day07_3_WMS系统_Antd_UI.Utils
     {
         public static string GetMD5(string pwd)
         {
-            //1.创建MD5对象
+            //密码加盐
+            pwd += UserConstant.SALT; //密码加盐
+
+            //1.创建MD5对象  它是抽象类创建方式
            MD5 md5 = MD5.Create();
 
             //2.将字符串转换成字节数组

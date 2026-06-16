@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("day07-3-WMS系统-Antd_UI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+420fb72650ee4075d5a0467ee8dca21878538f9d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ad7fc3b5b8ecad1378ddeb83f5f122d17111270f")]
 [assembly: System.Reflection.AssemblyProductAttribute("day07-3-WMS系统-Antd_UI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("day07-3-WMS系统-Antd_UI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

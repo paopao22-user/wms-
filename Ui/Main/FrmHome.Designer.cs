@@ -47,6 +47,8 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             pnlAlertChart = new Panel();
             myUserControl41 = new day07_3_WMS系统_Antd_UI.UserControls.MyUserControl4();
             pnlProfile = new Panel();
+            lblLastLoginTime = new AntdUI.Label();
+            lblLastLoginTitle = new AntdUI.Label();
             txt_PassWord = new AntdUI.Input();
             lbl_PassWord = new Label();
             txt_UserName = new AntdUI.Input();
@@ -183,6 +185,8 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             // 
             // pnlProfile
             // 
+            pnlProfile.Controls.Add(lblLastLoginTime);
+            pnlProfile.Controls.Add(lblLastLoginTitle);
             pnlProfile.Controls.Add(txt_PassWord);
             pnlProfile.Controls.Add(lbl_PassWord);
             pnlProfile.Controls.Add(txt_UserName);
@@ -205,6 +209,22 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             pnlProfile.Size = new Size(1144, 174);
             pnlProfile.TabIndex = 0;
             // 
+            // lblLastLoginTime
+            // 
+            lblLastLoginTime.Location = new Point(750, 16);
+            lblLastLoginTime.Name = "lblLastLoginTime";
+            lblLastLoginTime.Size = new Size(171, 29);
+            lblLastLoginTime.TabIndex = 16;
+            lblLastLoginTime.Text = "2024-01-15 09:30:00";
+            // 
+            // lblLastLoginTitle
+            // 
+            lblLastLoginTitle.Location = new Point(635, 16);
+            lblLastLoginTitle.Name = "lblLastLoginTitle";
+            lblLastLoginTitle.Size = new Size(94, 29);
+            lblLastLoginTitle.TabIndex = 15;
+            lblLastLoginTitle.Text = "上次登录:";
+            // 
             // txt_PassWord
             // 
             txt_PassWord.Location = new Point(468, 94);
@@ -213,6 +233,7 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             txt_PassWord.PlaceholderText = "请输入密码";
             txt_PassWord.Size = new Size(240, 36);
             txt_PassWord.TabIndex = 14;
+            txt_PassWord.TextChanged += txt_PassWord_TextChanged;
             // 
             // lbl_PassWord
             // 
@@ -281,6 +302,7 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             txt_Phone.PlaceholderText = "请输入手机号";
             txt_Phone.Size = new Size(190, 36);
             txt_Phone.TabIndex = 8;
+            txt_Phone.TextChanged += txt_Phone_TextChanged;
             // 
             // lbl_Phone
             // 
@@ -301,6 +323,7 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             txt_Email.PlaceholderText = "请输入邮箱";
             txt_Email.Size = new Size(240, 36);
             txt_Email.TabIndex = 6;
+            txt_Email.TextChanged += txt_Email_TextChanged;
             // 
             // lbl_Email
             // 
@@ -321,6 +344,7 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             txt_NickName.PlaceholderText = "请输入匿名";
             txt_NickName.Size = new Size(240, 36);
             txt_NickName.TabIndex = 4;
+            txt_NickName.TextChanged += txt_NickName_TextChanged;
             // 
             // lbl_NickName
             // 
@@ -434,5 +458,7 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
         private UserControls.MyUserControl2 myUserControl21;
         private UserControls.MyUserControl3 myUserControl31;
         private UserControls.MyUserControl4 myUserControl41;
+        private AntdUI.Label lblLastLoginTitle;
+        private AntdUI.Label lblLastLoginTime;
     }
 }

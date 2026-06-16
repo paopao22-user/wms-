@@ -1,5 +1,0 @@
-Debug  2026/6/8 10:05:25   CodeServiceImpl  发送验证码成功，验证码：0 p v Z ，发送给：1084057133@qq.com 
-Debug  2026/6/8 10:05:25   FrmRegister  验证码发送成功:0 p v Z  
-Debug  2026/6/8 10:09:02   CodeServiceImpl  发送验证码成功，验证码：N A z M ，发送给：1084057133@qq.com 
-Debug  2026/6/8 10:09:02   FrmRegister  验证码发送成功:N A z M  
-Debug  2026/6/8 10:09:23   FrmRegister  注册成功，您当前的账号为99887 

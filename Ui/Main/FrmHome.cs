@@ -1,3 +1,8 @@
+using day07_3_WMS系统_Antd_UI.Model;
+using day07_3_WMS系统_Antd_UI.Model.GlobalInfo;
+using day07_3_WMS系统_Antd_UI.Service;
+using day07_3_WMS系统_Antd_UI.ServiceImpl;
+using day07_3_WMS系统_Antd_UI.Utils;
 using System.Drawing.Drawing2D;
 
 namespace day07_3_WMS系统_Antd_UI.Ui.Main
@@ -18,7 +23,11 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
     public partial class FrmHome : AntdUI.Window
     {
         // 记录资料编辑区当前是否展开；默认收起，让首页先保持干净。
-        private bool _profileEditorVisible;
+        private bool _profileEditorVisible;  //为true展开，为false收起来
+
+        public ILocalUserSystemService localUserSystemService { get; set; }  //注入
+
+        User user = new User(); //创建一个新的user对象
 
         public FrmHome()
         {
@@ -43,8 +52,27 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
         // 保存资料按钮：当前页面只做首页展示，先给用户一个明确提示。
         private void btnSaveProfile_Click(object sender, EventArgs e)
         {
-            //AntdUI.Notification.success(this, "保存成功", "管理员资料已保存到当前页面。", AntdUI.TAlignFrom.TR);
-            //SetProfileEditorVisible(false);
+            User user1 = new User();//创建一个临时对象user1
+            user1.UserName = txt_UserName.Text.Trim();
+            user1.NickName = txt_NickName.Text.Trim();
+            user1.PassWord = MD5Util.GetMD5(txt_PassWord.Text.Trim()); //密码是加密后的密码
+            user1.Phone = txt_Phone.Text.Trim();
+            user1.Email = txt_Email.Text.Trim();
+
+            if(localUserSystemService.UpDateUserById(GlobalUser.Id, user1)) //
+            {
+                AntdUI.Notification.success(this, "保存成功", "管理员资料已保存到当前页面。", AntdUI.TAlignFrom.TR);
+                SetProfileEditorVisible(false);
+            }
+            else
+            {
+                AntdUI.Notification.error(this, "保存失败", "手机号或者邮箱重复。", AntdUI.TAlignFrom.TR);
+            }
+
+            
+
+
+
 
             //进入首页保持用户的信息
         }
@@ -80,10 +108,106 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
         /// <param name="e"></param>
         private void FrmHome_Load(object sender, EventArgs e)
         {
+            lblLastLoginTime.Text = DateTime.Now.AddHours(-2).ToString("yyyy-MM-dd HH:mm:ss"); //上次登录时间
             //进入首页加载用户的信息和图表数据
             //怎么拿到这些用户数据呢？？登录成功时个人信息展示在这个页面，怎么拿到这些信息
             //方案1：GlobalUser.cs里面可以拿到Id和Password,通过id拿到用户的其他信息
+            //注入服务
+            localUserSystemService = new LocalUserSystemServiceImpl(); //实例化本地用户系统服务
+
+            //2.获取用户信息
+            if (string.IsNullOrEmpty(GlobalUser.Id))
+            {
+                AntdUI.Notification.error(this, "用户未登录正在退出", "无法获取当前用户信息，请重新登录。", AntdUI.TAlignFrom.TR);
+                this.Close();
+            }
+
+            user = localUserSystemService.GetUserById(GlobalUser.Id); //通过id拿到用户的其他信息
+            txt_NickName.Text = user?.NickName ?? "slbbcpp";
+            txt_Phone.Text = user?.Phone ?? "13528041510";
+            txt_Email.Text = user?.Email ?? "1084057133@qq.com";
+            txt_UserName.Text = user?.UserName ?? "admin";
+            txt_PassWord.Text = user?.PassWord ?? "123456";
+
+
+            btnSaveProfile.Enabled = false; //保存修改按钮一开始是false的，只有资料进行了修改才能动。需要监视更新
+
         }
+
+        /// <summary>
+        /// 监听用户信息是否可以改变
+        /// </summary>
+        /// <returns></returns>
+        private bool WatchUpdate()
+        {
+            User user1 = new User();//创建一个临时对象user1
+            user1.UserName = txt_UserName.Text.Trim();
+            user1.NickName = txt_NickName.Text.Trim();
+            user1.PassWord = txt_PassWord.Text.Trim();
+            user1.Phone = txt_Phone.Text.Trim();
+            user1.Email = txt_Email.Text.Trim();
+
+            //if (object.ReferenceEquals(user1, user)) //判断资料有没有进行修改过
+            //{
+            //    return false;
+            //}
+            if(!CheckUtil.CompareObject(user1, user)) //判断两个对象的值是否相等
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        private void txt_NickName_TextChanged(object sender, EventArgs e)
+        {
+            if (WatchUpdate())
+            {
+                btnSaveProfile.Enabled = true;
+            }
+            else
+            {
+                btnSaveProfile.Enabled = false;
+            }
+        }
+
+        private void txt_PassWord_TextChanged(object sender, EventArgs e)
+        {
+            if (WatchUpdate())
+            {
+                btnSaveProfile.Enabled = true;
+            }
+            else
+            {
+                btnSaveProfile.Enabled = false;
+            }
+        }
+
+        private void txt_Phone_TextChanged(object sender, EventArgs e)
+        {
+            if (WatchUpdate())
+            {
+                btnSaveProfile.Enabled = true;
+            }
+            else
+            {
+                btnSaveProfile.Enabled = false;
+            }
+        }
+
+        private void txt_Email_TextChanged(object sender, EventArgs e)
+        {
+            if (WatchUpdate())
+            {
+                btnSaveProfile.Enabled = true;
+            }
+            else
+            {
+                btnSaveProfile.Enabled = false;
+            }
+        }
+
+
 
         // 绘制“月度入库/出库对比”柱状图。
         // 旧版 Panel.Paint 手绘图表代码已停用，保留源码方便后续对照迁移到 LiveCharts。

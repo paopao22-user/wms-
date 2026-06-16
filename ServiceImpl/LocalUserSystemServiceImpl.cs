@@ -1,6 +1,8 @@
 ﻿using day07_3_WMS系统_Antd_UI.Model;
 using day07_3_WMS系统_Antd_UI.Model.DB;
+using day07_3_WMS系统_Antd_UI.Model.GlobalInfo;
 using day07_3_WMS系统_Antd_UI.Service;
+using day07_3_WMS系统_Antd_UI.Utils;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -89,9 +91,13 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
             userList.Remove(user); //从用户列表中删除指定的用户
         }
 
+        /// <summary>
+        /// 删除所有的用户信息
+        /// </summary>
+        /// <exception cref="NotImplementedException"></exception>
         public void DeleteUserList()
         {
-            throw new NotImplementedException();
+            userDataService.DeleteUserList(); //调用UserDataFileServiceImpl里面的DeleteUserList方法，来删除所有的用户信息
         }
 
 
@@ -128,9 +134,53 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
 
         }
 
-        public void UpDateUserById(string id, User user)
+        /// <summary>
+        /// 通过id来更新用户信息
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="user"></param>
+        /// <exception cref="NotImplementedException"></exception>
+        public bool UpDateUserById(string id, User user)
         {
-            throw new NotImplementedException();
+            ////业务层
+            ////1.如果邮箱和手机号重复了，直接修改失败，返回false
+
+            //if(!CheckUtil.CheckEmailRepeat(user.Email) || !CheckUtil.CheckPhoneRepeat(user.Phone))
+            //{
+            //    return false; //邮箱或手机号重复了，修改失败
+            //}
+
+            //userDataService.UpdateUserById(id, user); //调用UserDataFileServiceImpl里面的UpdateUserById方法，来更新用户信息
+            //return true;
+            return userDataService.UpdateUserById(id,user); //调用userDataFileServiceImpl里面写好的方法
+
+        }
+
+        /// <summary>
+        /// 通过id来查找用户
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public User GetUserById(string id)
+        {
+            //没有被删除的用户信息
+            User user = userDataService.GetUserById(id); //调用UserDataFileServiceImpl里面的GetUserById方法
+
+            //对用户对象进行再一层的封装:比如有些属性我不想返回就重新封装一个新对象进行返回
+            //AutoMapper 第三方框架返回
+            User userBack = new User();
+            userBack.UserName = user.UserName;
+            userBack.Id = user.Id;
+            //userBack.PassWord = user.PassWord;  //加密后的密码就不返回了
+            userBack.PassWord = GlobalUser.Password;
+            userBack.NickName = user.NickName;
+            userBack.Email = user.Email;
+            userBack.Phone = user.Phone;
+
+
+
+
+            return userBack;
         }
     }
 }

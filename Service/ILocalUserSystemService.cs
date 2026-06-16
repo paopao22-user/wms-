@@ -49,6 +49,13 @@ namespace day07_3_WMS系统_Antd_UI.Service
         /// </summary>
         /// <param name="id"></param>
         /// <param name="user"></param>
-        public void UpDateUserById(string id, User user);
+        public bool UpDateUserById(string id, User user);
+
+        /// <summary>
+        /// 通过用户id来获取用户信息
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public User GetUserById(string id);
     }
 }

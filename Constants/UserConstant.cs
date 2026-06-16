@@ -17,5 +17,8 @@ namespace day07_3_WMS系统_Antd_UI.Constants
         /// 用户数据保存的路径
         /// </summary>
         public const string USER_DB_PATH = "Users/user.txt";
+
+        //用户密码加盐
+        public const string SALT = "slbbcpp";
     }
 }

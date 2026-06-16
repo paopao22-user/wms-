@@ -1,4 +1,5 @@
 ﻿using day07_3_WMS系统_Antd_UI.Constants;
+using day07_3_WMS系统_Antd_UI.Model;
 using day07_3_WMS系统_Antd_UI.Service;
 using day07_3_WMS系统_Antd_UI.ServiceImpl;
 using System;
@@ -84,6 +85,71 @@ namespace day07_3_WMS系统_Antd_UI.Utils
             }
 
             return true;
+        }
+
+        /// <summary>
+        /// 判断手机号是否重复
+        /// </summary>
+        /// <param name="phone"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static bool CheckPhoneRepeat(string phone)
+        {
+            ILocalUserSystemService localUser = new LocalUserSystemServiceImpl();
+
+            foreach (var item in localUser.GetAllLocalUser())
+            {
+                if (item.Phone == phone)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+
+        /// <summary>
+        /// 比较两个对象是否相同
+        /// </summary>
+        /// <param name="user1"></param>
+        /// <param name="user2"></param>
+        /// <returns></returns>
+        public static bool CompareObject(User obj1, User obj2)
+        {
+            if (obj1 == null || obj2 == null) return true;
+            if (obj1.Email != obj2.Email || obj1.Phone != obj2.Phone ||
+                obj1.NickName != obj2.NickName || obj1.PassWord != obj2.PassWord ||
+                obj1.UserName != obj2.UserName) return false;
+
+            return true;
+
+
+           // if(obj1 == null && obj2 == null)
+           // {
+           //     return true;
+           // }
+
+           // if(obj1 == null || obj2 == null)
+           // {
+           //     return false;
+           // }
+
+           // //拿到类型
+           //Type type =  typeof(User);
+
+           // //拿到所有的属性
+           //var properties = type.GetProperties();
+           // foreach(var item in properties)
+           // {
+           //    var value1 = item.GetValue(obj1);
+           //    var value2 = item.GetValue(obj2);
+           //     if(!object.Equals(value1, value2))
+           //     {
+           //         return false;
+           //     }
+           // }
+           // return true;
         }
 
 
