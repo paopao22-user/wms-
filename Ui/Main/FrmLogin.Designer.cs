@@ -34,7 +34,7 @@
             txt_UserName = new AntdUI.Input();
             txt_PassWord = new AntdUI.Input();
             btn_Login = new AntdUI.Button();
-            chk_AutoLogin = new AntdUI.Checkbox();
+            chk_RememberMe = new AntdUI.Checkbox();
             btn_Register = new AntdUI.Button();
             btn_Exit = new AntdUI.Button();
             lbl_Title = new AntdUI.Label();
@@ -51,7 +51,7 @@
             // 
             // lbl_Password
             // 
-            lbl_Password.Location = new Point(233, 213);
+            lbl_Password.Location = new Point(228, 193);
             lbl_Password.Name = "lbl_Password";
             lbl_Password.Size = new Size(94, 29);
             lbl_Password.TabIndex = 1;
@@ -60,48 +60,50 @@
             // 
             // txt_UserName
             // 
-            txt_UserName.Location = new Point(395, 130);
+            txt_UserName.Location = new Point(383, 135);
             txt_UserName.Name = "txt_UserName";
             txt_UserName.PlaceholderText = "请输入账号";
             txt_UserName.PrefixText = "";
             txt_UserName.Radius = 8;
             txt_UserName.Size = new Size(180, 34);
             txt_UserName.TabIndex = 2;
+            txt_UserName.Text = "40607";
             txt_UserName.TextChanged += txt_UserName_TextChanged;
             // 
             // txt_PassWord
             // 
-            txt_PassWord.Location = new Point(395, 213);
+            txt_PassWord.Location = new Point(383, 188);
             txt_PassWord.Name = "txt_PassWord";
             txt_PassWord.PasswordChar = '*';
             txt_PassWord.PlaceholderText = "请输入密码";
             txt_PassWord.Radius = 8;
             txt_PassWord.Size = new Size(180, 34);
             txt_PassWord.TabIndex = 3;
+            txt_PassWord.Text = "123456";
             txt_PassWord.TextChanged += txt_PassWord_TextChanged;
             // 
             // btn_Login
             // 
-            btn_Login.Location = new Point(326, 277);
+            btn_Login.Location = new Point(251, 284);
             btn_Login.Name = "btn_Login";
-            btn_Login.Size = new Size(90, 30);
+            btn_Login.Size = new Size(312, 50);
             btn_Login.TabIndex = 4;
             btn_Login.Text = "登录";
             btn_Login.Click += btn_Login_Click;
             // 
-            // chk_AutoLogin
+            // chk_RememberMe
             // 
-            chk_AutoLogin.Location = new Point(463, 277);
-            chk_AutoLogin.Name = "chk_AutoLogin";
-            chk_AutoLogin.Size = new Size(100, 28);
-            chk_AutoLogin.TabIndex = 5;
-            chk_AutoLogin.Text = "自动登录";
+            chk_RememberMe.Location = new Point(228, 237);
+            chk_RememberMe.Name = "chk_RememberMe";
+            chk_RememberMe.Size = new Size(82, 28);
+            chk_RememberMe.TabIndex = 5;
+            chk_RememberMe.Text = "记住我";
             // 
             // btn_Register
             // 
             btn_Register.BackColor = Color.White;
             btn_Register.ForeColor = Color.Black;
-            btn_Register.Location = new Point(233, 345);
+            btn_Register.Location = new Point(228, 357);
             btn_Register.Name = "btn_Register";
             btn_Register.Size = new Size(100, 34);
             btn_Register.TabIndex = 6;
@@ -112,7 +114,7 @@
             // 
             btn_Exit.BackColor = Color.White;
             btn_Exit.ForeColor = Color.Black;
-            btn_Exit.Location = new Point(463, 345);
+            btn_Exit.Location = new Point(463, 357);
             btn_Exit.Name = "btn_Exit";
             btn_Exit.Radius = 8;
             btn_Exit.Size = new Size(100, 34);
@@ -124,11 +126,11 @@
             // 
             lbl_Title.Font = new Font("Microsoft YaHei UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 134);
             lbl_Title.ForeColor = Color.Black;
-            lbl_Title.Location = new Point(290, 45);
+            lbl_Title.Location = new Point(228, 52);
             lbl_Title.Name = "lbl_Title";
-            lbl_Title.Size = new Size(200, 40);
+            lbl_Title.Size = new Size(335, 40);
             lbl_Title.TabIndex = 8;
-            lbl_Title.Text = "WMS系统";
+            lbl_Title.Text = "WMS 仓储管理系统";
             lbl_Title.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // FrmLogin
@@ -140,7 +142,7 @@
             Controls.Add(lbl_Title);
             Controls.Add(btn_Exit);
             Controls.Add(btn_Register);
-            Controls.Add(chk_AutoLogin);
+            Controls.Add(chk_RememberMe);
             Controls.Add(btn_Login);
             Controls.Add(txt_PassWord);
             Controls.Add(txt_UserName);
@@ -161,7 +163,7 @@
         private AntdUI.Input txt_UserName;
         private AntdUI.Input txt_PassWord;
         private AntdUI.Button btn_Login;
-        private AntdUI.Checkbox chk_AutoLogin;
+        private AntdUI.Checkbox chk_RememberMe;
         private AntdUI.Button btn_Register;
         private AntdUI.Button btn_Exit;
         private AntdUI.Label lbl_Title;

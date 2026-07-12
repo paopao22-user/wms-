@@ -396,6 +396,7 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             lblAvatar.Dock = DockStyle.Fill;
             lblAvatar.Font = new Font("Microsoft YaHei UI", 28F, FontStyle.Bold);
             lblAvatar.ForeColor = Color.White;
+            lblAvatar.Image = Properties.Resources.dog_7719758_1280;
             lblAvatar.Location = new Point(0, 0);
             lblAvatar.Margin = new Padding(4, 0, 4, 0);
             lblAvatar.Name = "lblAvatar";
@@ -403,6 +404,7 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             lblAvatar.TabIndex = 0;
             lblAvatar.Text = "A";
             lblAvatar.TextAlign = ContentAlignment.MiddleCenter;
+            lblAvatar.Click += lblAvatar_Click;
             // 
             // FrmHome
             // 

@@ -1,5 +1,6 @@
 using AntdUI;
 using day07_3_WMS系统_Antd_UI.Model;
+using day07_3_WMS系统_Antd_UI.Model.GlobalInfo;
 using day07_3_WMS系统_Antd_UI.Service;
 using day07_3_WMS系统_Antd_UI.ServiceImpl;
 using day07_3_WMS系统_Antd_UI.ThreadLocalDb;
@@ -37,6 +38,58 @@ namespace day07_3_WMS系统_Antd_UI
 
             // 让用户名文本框默认获取焦距
             txt_UserName.Focus();
+
+            User remUser =  _userService.GetRememberUser();
+            if (remUser == null)
+            {
+                return;
+            }
+
+
+            if(remUser != null)
+            {
+
+                //开始登入中  开始加载模式
+                btn_Login.Loading = true;
+                btn_Login.Text = "登录中...";
+                btn_Login.Enabled = false; //登录按钮不可用得状态
+
+               
+                var (success, resultMsg) = (false, "登录失败，用户名或密码错误"); //先赋值，默认登录失败
+
+                //_userService = new UserServiceImpl(); //面向接口编程，创建一个用户服务对象
+                if (_userService.Login(remUser))
+                {
+                    success = true;
+                    resultMsg = "登录成功，欢迎回来";
+                }
+
+                //加载模式取消， 因为已经登录成功了
+                btn_Login.Loading = false; //加载取消
+                btn_Login.Enabled = true; //登录键可用了
+                btn_Login.Text = "登  录";
+
+                if (success)
+                {
+                    Notification.success(this, "登录成功", resultMsg, TAlignFrom.TR); //
+                    MessageBox.Show("登录成功");
+                    MyLog<FrmLogin>.LogWarn($"{remUser.UserName}登录成功！");
+      
+                    Thread.Sleep(2000); 
+                    //修改当前窗体的状态，一旦窗体的状态被改变了，show就执行完成了
+                    this.DialogResult = DialogResult.OK; //设置窗体的DialogResult属性为OK，表示登录成功了
+
+                }
+                else
+                {
+                    Notification.error(this, "登录失败", resultMsg, TAlignFrom.TR); //登录失败
+                    MyLog<FrmLogin>.LogWarn($"{remUser.UserName}登录失败！");
+                    this.txt_PassWord.Clear();//登录失败后清空密码输入框
+                    
+                }
+            }
+
+            
             // 窗体加载之前，登录按钮是无法点击的 ;只有账号、密码都输入了内容，且长度符合要求，登录按钮才能起作用
             this.btn_Login.Enabled = false;
         }
@@ -95,6 +148,11 @@ namespace day07_3_WMS系统_Antd_UI
             this.Close();
         }
 
+        /// <summary>
+        /// 登录方法  如果勾选了记住我，要把数据保存到rememberme.txt文件里，  如果没勾选不需要做 查询账号是否可以登录 Frmload
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private async void btn_Login_Click(object sender, EventArgs e)
         {
             //1.获取用户名和密码输入框的内容
@@ -162,6 +220,16 @@ namespace day07_3_WMS系统_Antd_UI
                 //else
                 //    Digher.ClearRememberMe();
                 //Thread.Sleep(2000);
+
+                //选择了记住我
+                if (chk_RememberMe.Checked)
+                {
+                    user.PassWord = GlobalUser.Password;
+
+                    //记住我
+                    _userService.RememberMe(user);
+                    MyLog<FrmLogin>.LogWarn($"{user.UserName}记住我成功！");
+                }
                
                 Thread.Sleep(2000); //登录成功后停顿1秒钟，给用户一个提示的时间                                                             
                 //隐藏窗体先注释掉
@@ -177,6 +245,7 @@ namespace day07_3_WMS系统_Antd_UI
             else
             {
                 Notification.error(this, "登录失败", resultMsg, TAlignFrom.TR); //登录失败
+                MyLog<FrmLogin>.LogWarn($"{user.UserName}登录失败！");
                 this.txt_PassWord.Clear();//登录失败后清空密码输入框
                 await Digher.ShakeControl(btn_Login);
             }

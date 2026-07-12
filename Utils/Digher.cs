@@ -1,6 +1,8 @@
 ﻿using System.Data;
 using System.Text.RegularExpressions;
 using AntdUI;
+using day07_3_WMS系统_Antd_UI.NewFrm;
+using day07_3_WMS系统_Antd_UI.Ui.Main;
 using day07_3_WMS系统_Antd_UI.Utils;
 
 namespace day07_3_WMS系统_Antd_UI
@@ -94,6 +96,10 @@ namespace day07_3_WMS系统_Antd_UI
         public DateTime CreateTime { get; set; } = DateTime.Now;
     }
 
+    /// <summary>
+    /// 分页对象
+    /// </summary>
+    /// <typeparam name = "T" ></ typeparam >
     public class PageResult<T>
     {
         public List<T> Rows { get; set; } = new();
@@ -485,8 +491,8 @@ namespace day07_3_WMS系统_Antd_UI
 
         public static Form CreateModuleForm(string menuKey) => menuKey switch
         {
-            //"首页" => new FrmHome(),
-            //"用户管理" => new FrmUserManage(),
+            "首页" => new FrmHome(),
+            "用户管理" => new FrmUserManager1(),
             //"权限管理" => new FrmPermissionManage(),
             //"角色管理" => new FrmRoleManage(),
             //"数据可视化" => new FrmHome(), // 复用首页
@@ -496,7 +502,7 @@ namespace day07_3_WMS系统_Antd_UI
             //"月底盘点" => new FrmInventoryCheck(),
             //"打印功能" => new FrmPrint(),
             //"Dify问答" => new FrmDifyChat(),
-            //_ => new FrmHome()
+            _ => new FrmHome()
         };
 
         #endregion

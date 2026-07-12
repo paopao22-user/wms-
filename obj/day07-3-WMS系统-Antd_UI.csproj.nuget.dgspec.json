@@ -67,6 +67,18 @@
             "Microsoft.Extensions.Logging.Console": {
               "target": "Package",
               "version": "[8.0.1, )"
+            },
+            "MiniExcel": {
+              "target": "Package",
+              "version": "[1.45.0, )"
+            },
+            "NPOI": {
+              "target": "Package",
+              "version": "[2.5.1, )"
+            },
+            "Rong.EasyExcel": {
+              "target": "Package",
+              "version": "[1.0.1, )"
             }
           },
           "imports": [

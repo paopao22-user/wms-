@@ -10,7 +10,28 @@
     <Compile Update="Ui\Main\FrmMain.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Ui\Main\FrmNewMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Ui\Main\FrmOpenEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Ui\Main\FrmPermissionEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Ui\Main\FrmRegister.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Ui\Main\FrmRoleEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Ui\Main\FrmRolePermissionEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Ui\Main\FrmUserManager1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Ui\Main\FrmUserRoleEdit.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="UserControls\MyUserControl1.cs">

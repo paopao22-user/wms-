@@ -1,7 +1,11 @@
+using AntdUI;
+using day07_3_WMS系统_Antd_UI.Attributes;
+using day07_3_WMS系统_Antd_UI.Constants;
 using day07_3_WMS系统_Antd_UI.Model;
 using day07_3_WMS系统_Antd_UI.Model.GlobalInfo;
 using day07_3_WMS系统_Antd_UI.Service;
 using day07_3_WMS系统_Antd_UI.ServiceImpl;
+using day07_3_WMS系统_Antd_UI.ThreadLocalDb;
 using day07_3_WMS系统_Antd_UI.Utils;
 using System.Drawing.Drawing2D;
 
@@ -20,12 +24,16 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
      * - 没有引入新的图表库，图表是通过 Panel.Paint 事件画出来的，方便当前学习阶段理解。
      * - 具体控件的位置和大小放在 FrmHome.Designer.cs，绘图逻辑放在当前文件。
      */
+
+    [Menu("首页", Icon = "🏠", Order = 1)]
     public partial class FrmHome : AntdUI.Window
     {
         // 记录资料编辑区当前是否展开；默认收起，让首页先保持干净。
         private bool _profileEditorVisible;  //为true展开，为false收起来
 
-        public ILocalUserSystemService localUserSystemService { get; set; }  //注入
+        public IImageFileLoadService imageFileLoadService { get; set; } //注入图片服务
+
+        public ILocalUserSystemService localUserSystemService { get; set; }  //注入本地用户服务
 
         User user = new User(); //创建一个新的user对象
 
@@ -55,11 +63,11 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             User user1 = new User();//创建一个临时对象user1
             user1.UserName = txt_UserName.Text.Trim();
             user1.NickName = txt_NickName.Text.Trim();
-            user1.PassWord = MD5Util.GetMD5(txt_PassWord.Text.Trim()); //密码是加密后的密码
+            //user1.PassWord = MD5Util.GetMD5(txt_PassWord.Text.Trim()); //密码是加密后的密码
             user1.Phone = txt_Phone.Text.Trim();
             user1.Email = txt_Email.Text.Trim();
 
-            if(localUserSystemService.UpDateUserById(GlobalUser.Id, user1)) //
+            if (localUserSystemService.UpDateUserById(GlobalUser.Id, user1)) //
             {
                 AntdUI.Notification.success(this, "保存成功", "管理员资料已保存到当前页面。", AntdUI.TAlignFrom.TR);
                 SetProfileEditorVisible(false);
@@ -69,7 +77,7 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
                 AntdUI.Notification.error(this, "保存失败", "手机号或者邮箱重复。", AntdUI.TAlignFrom.TR);
             }
 
-            
+
 
 
 
@@ -115,14 +123,32 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             //注入服务
             localUserSystemService = new LocalUserSystemServiceImpl(); //实例化本地用户系统服务
 
+            imageFileLoadService = new ImageFileLoadServiceImpl(); //注入图片服务
+
             //2.获取用户信息
-            if (string.IsNullOrEmpty(GlobalUser.Id))
+            //if (string.IsNullOrEmpty(GlobalUser.Id))
+            //{
+            //    AntdUI.Notification.error(this, "用户未登录正在退出", "无法获取当前用户信息，请重新登录。", AntdUI.TAlignFrom.TR);
+            //    this.Close();
+            //}
+
+            //user = localUserSystemService.GetUserById(GlobalUser.Id); //通过id拿到用户的其他信息
+            if (UserDbContext.GetUser() == null)
             {
                 AntdUI.Notification.error(this, "用户未登录正在退出", "无法获取当前用户信息，请重新登录。", AntdUI.TAlignFrom.TR);
-                this.Close();
+                return;
+            }
+            user = UserDbContext.GetUser();
+
+
+            if (user.AvatarPath != null)
+            {
+                lblAvatar.Text = null;
+                //根据地址获取图片
+                lblAvatar.Image = Image.FromFile(imageFileLoadService.GetUserAvatarImagePath(user));
             }
 
-            user = localUserSystemService.GetUserById(GlobalUser.Id); //通过id拿到用户的其他信息
+
             txt_NickName.Text = user?.NickName ?? "slbbcpp";
             txt_Phone.Text = user?.Phone ?? "13528041510";
             txt_Email.Text = user?.Email ?? "1084057133@qq.com";
@@ -133,6 +159,82 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             btnSaveProfile.Enabled = false; //保存修改按钮一开始是false的，只有资料进行了修改才能动。需要监视更新
 
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void lblAvatar_Click(object sender, EventArgs e)
+        {
+            //errorMsg = string.Empty;
+
+            // 1. 弹出系统文件选择框，只允许选图片文件
+            using (OpenFileDialog dialog = new OpenFileDialog())
+            {
+                dialog.Title = "选择头像图片";
+                dialog.Filter = "图片文件|*.jpg;*.jpeg;*.png;*.bmp;*.gif";
+
+                // 用户取消选择，直接返回
+                if (dialog.ShowDialog() != DialogResult.OK)
+                    return;
+
+                //文件路径
+                string sourcePath = dialog.FileName;
+
+                // 2. 校验文件后缀（防止非图片文件混入）
+                string ext = Path.GetExtension(sourcePath).ToLower();
+                if (Array.IndexOf(ImageConstant.ALLOWED_EXTENSIONS, ext) < 0)
+                {
+                    Notification.error(this, "", "图片格式不正确",  TAlignFrom.TR);
+                    return;
+                }
+
+                // 3. 校验文件大小（防止上传超大文件卡程序）
+                var fileInfo = new FileInfo(sourcePath);
+                if (fileInfo.Length > ImageConstant.MAX_FILE_SIZE_BYTES)
+                {
+                    Notification.error(this, "", $"图片大小 {fileInfo.Length / 1024}KB，超过 2MB 限制，请压缩后重试", TAlignFrom.TR);
+                    return;
+                }
+
+
+
+                imageFileLoadService.UpdateUserAvatarImage(sourcePath);
+
+                if (user.AvatarPath != null)
+                {
+                    lblAvatar.Text = null;
+                    //根据地址获取图片
+                    lblAvatar.Image = Image.FromFile(imageFileLoadService.GetUserAvatarImagePath(user));
+                }
+
+
+                Notification.success(this, "上传成功", "图片上传成功", TAlignFrom.TR);
+
+                //// 4. 生成全局唯一文件名：GUID + 原后缀，彻底避免重名覆盖
+                //string newFileName = Guid.NewGuid().ToString("N") + ext;
+
+                ////5.构建目标绝对路径
+                //string targetPath = Path.Combine(GetAvatarDirPath(), newFileName);
+
+                //try
+                //{
+                //    // 6. File.Copy：操作系统底层完成二进制文件拷贝（本质就是复制字节流）
+                //    File.Copy(sourcePath, targetPath, overwrite: true);
+
+                //    // 7. 返回相对路径（只存 avatars/xxx.jpg，不存绝对路径）
+                //    return Path.Combine(AvatarFolder, newFileName);
+                //}
+                //catch (Exception ex)
+                //{
+                //    errorMsg = $"文件保存失败：{ex.Message}";
+                //    return null;
+                //}
+
+            }
+        }
+
 
         /// <summary>
         /// 监听用户信息是否可以改变
@@ -151,7 +253,7 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
             //{
             //    return false;
             //}
-            if(!CheckUtil.CompareObject(user1, user)) //判断两个对象的值是否相等
+            if (!CheckUtil.CompareObject(user1, user)) //判断两个对象的值是否相等
             {
                 return true;
             }
@@ -206,6 +308,8 @@ namespace day07_3_WMS系统_Antd_UI.Ui.Main
                 btnSaveProfile.Enabled = false;
             }
         }
+
+        
 
 
 

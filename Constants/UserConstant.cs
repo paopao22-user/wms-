@@ -20,5 +20,22 @@ namespace day07_3_WMS系统_Antd_UI.Constants
 
         //用户密码加盐
         public const string SALT = "slbbcpp";
+
+        /// <summary>
+        /// 记住我文件的路径
+        /// </summary>
+        public const string USER_REMEMBER_PATH = "Users\\rememberUser.txt";
+
+        /// <summary>
+        /// 记住我 加盐
+        /// </summary>
+        public const string REMEMBER_SALT = "Rembmberslbbcpp";
+
+        /// <summary>
+        /// 用户过期时间
+        /// </summary>
+        public const int USER_EXPIRATION_TIME = 7;
+
+
     }
 }

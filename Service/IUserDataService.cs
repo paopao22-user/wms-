@@ -40,9 +40,17 @@ namespace day07_3_WMS系统_Antd_UI.Service
         public bool UpdateUserById(string id, User user);
 
         /// <summary>
+        /// 通过用户id来更新用户管理信息
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="user"></param>
+        /// <returns></returns>
+        public bool UpdateUserManagerById(string id, User user);
+
+        /// <summary>
         /// 通过用户id来删除用户信息
         /// </summary>
-        public void DeleteUserById();
+        public void DeleteUserById(string id);
 
 
         /// <summary>

@@ -2,6 +2,7 @@
 using day07_3_WMS系统_Antd_UI.Model;
 using day07_3_WMS系统_Antd_UI.Model.GlobalInfo;
 using day07_3_WMS系统_Antd_UI.Service;
+using day07_3_WMS系统_Antd_UI.ThreadLocalDb;
 using day07_3_WMS系统_Antd_UI.Utils;
 using System;
 using System.Collections.Generic;
@@ -72,8 +73,7 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
                 user.Email = users[4];
                 user.Phone = users[5];
                 user.IsDetected = bool.Parse(users[6]);
-
-
+                user.AvatarPath = users[7];
             }
             catch
             {
@@ -94,9 +94,9 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
             {
                 return false;
             }
-
+            //加密
             string userDB = EncryUser(user);
-
+            //追加到文件中
             using (StreamWriter sw = new StreamWriter(UserConstant.USER_DB_PATH, true))
             {
                 sw.WriteLine(userDB);
@@ -121,7 +121,7 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
             //user.Id = Guid.NewGuid().ToString();  //生成Guid 
             user.Id = SnowflakeIdGenerator.Instance.NextId().ToString(); //这里用雪花算法来生成id
 
-            return $"{user.Id} {user.NickName} {user.UserName} {user.PassWord} {user.Email} {user.Phone} {user.IsDetected}";
+            return $"{user.Id} {user.NickName} {user.UserName} {user.PassWord} {user.Email} {user.Phone} {user.IsDetected} {user.AvatarPath}";
         }
 
         /// <summary>
@@ -148,15 +148,7 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
         /// <exception cref="NotImplementedException"></exception>
         public bool UpdateUserById(string id, User user)
         {
-            /*
-            1. 读取所有用户
-            2. 找到当前登录用户
-            3. 判断新邮箱/手机号是否被别人占用
-            4. 修改当前用户对象
-            5. 删除旧 user.txt
-            6. 把修改后的用户列表重新写回 user.txt
-            7. 返回 true
-             */
+            //参数id为找到要修改谁， 参数user为保存修改后的信用户信息
 
             //1.拿到所有的用户信息
             List<User> allusers = GetUsersList();
@@ -201,6 +193,10 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
             //不重复的情况
             //allusers.Remove(olduser);
             user.Id = GlobalUser.Id; //生成的用户没有id,需要拿到id
+
+            //这里的user是传进来的参数用户信息，是没有加密的，需要进行加密
+            string pwd = user.PassWord; //先保存一个没有加密的密码，用临时变量来保存
+            user.PassWord = MD5Util.GetMD5(user.PassWord); //密码是加密后的密码
             allusers.Add(user); //添加用户
 
             //3.删除数据文件
@@ -210,8 +206,78 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
             //4.保存数据文件
             foreach (var u in allusers)
             {
-                SaveUser(u);
+                SaveUser(u);//这里修改的是内存里面的用户信息
             }
+            //更新之后在ThreadLocal里面保存的用户信息也需要更新，先删除再保存
+            UserDbContext.DeleteUser();
+            user.PassWord = pwd; //ThreadLocal里面的密码保存是用没有加密的密码，即上下文里面存放的是明文密码
+            UserDbContext.SaveUser(user);
+            return true;
+        }
+
+        /// <summary>
+        /// 通过用户id来更新用户管理信息
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="user"></param>
+        /// <returns></returns>
+        public bool UpdateUserManagerById(string id, User user)
+        {
+            //参数id为找到要修改谁， 参数user为保存修改后的信用户信息
+
+            //1.拿到所有的用户信息
+            List<User> allusers = GetUsersList();
+            User olduser = new User();
+
+            bool IsPhoneOrEmailChange = false;   //判断手机号或者密码是否发生了修改
+
+            //如果手机号和邮箱重复，则不能修改
+
+
+
+            //2.拿到需要修改的用户信息，进行修改
+            foreach (var item in allusers)
+            {
+                if (item.Id == id)
+                {
+
+                    //修改的是手机号或者邮箱
+                    if (item.Email != user.Email || item.Phone != user.Phone) //判断是否有重复
+                    {
+                        IsPhoneOrEmailChange = true;
+                    }
+                    //修改的不是手机号或者邮箱
+                    olduser = item;
+
+                }
+            }
+
+            //判断你修改的是不是手机号和邮箱
+            allusers.Remove(olduser); //删掉
+            if (IsPhoneOrEmailChange)
+            {
+                foreach (var item in allusers)
+                {
+                    if (item.Email == user.Email || item.Phone == user.Phone)
+                    {
+                        //手机号或者邮箱重复的情况下
+                        return false;
+                    }
+                }
+            }
+            
+            allusers.Add(user); //添加用户
+
+            //3.删除数据文件
+            DeleteUserList();
+
+
+            //4.保存数据文件
+            foreach (var u in allusers)
+            {
+                SaveUser(u);//这里修改的是内存里面的用户信息
+            }
+           
             return true;
         }
 
@@ -219,9 +285,58 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
         /// 根据id删除用户信息  -->用于删除
         /// </summary>
         /// <exception cref="NotImplementedException"></exception>
-        public void DeleteUserById()
+        public void DeleteUserById(string id)
         {
-            throw new NotImplementedException();
+            //// 1.读取全部用户
+            //List<User> allUsers = GetUsersList();
+
+            //// 2.删除指定 ID 的用户
+            //int deleteCount = allUsers.RemoveAll(user => user.Id == id);
+
+            //// 没找到对应用户，不需要重写文件
+            //if (deleteCount == 0)
+            //{
+            //    return;
+            //}
+
+            //// 3.覆盖写入剩余用户
+            //using (StreamWriter sw = new StreamWriter(
+            //    UserConstant.USER_DB_PATH,
+            //    false))
+            //{
+            //    foreach (User user in allUsers)
+            //    {
+            //        string userData =
+            //            $"{user.Id} {user.NickName} {user.UserName} " +
+            //            $"{user.PassWord} {user.Email} {user.Phone} " +
+            //            $"{user.IsDetected} {user.AvatarPath}";
+
+            //        sw.WriteLine(userData);
+            //    }
+            //}
+
+            //// 4.记录日志
+            //MyLog<UserDataFileServiceImpl>
+            //    .LogWarn($"删除了用户，用户ID：{id}");
+            var allusers = GetUsersList();
+            foreach(var item in allusers)
+            {
+                if(item.Id == id)
+                {
+                    item.IsDetected = true;
+                }
+            }
+            
+            //删除数据文件
+            DeleteUserList();
+
+            //保存数据文件
+            foreach (var u in allusers)
+            {
+                SaveUser(u);//这里修改的是内存里面的用户信息
+            }
+            
+
         }
 
         /// <summary>

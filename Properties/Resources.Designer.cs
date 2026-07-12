@@ -63,6 +63,16 @@ namespace day07_3_WMS系统_Antd_UI.Properties {
         /// <summary>
         ///   查找 System.Drawing.Bitmap 类型的本地化资源。
         /// </summary>
+        internal static System.Drawing.Bitmap dog_7719758_1280 {
+            get {
+                object obj = ResourceManager.GetObject("dog-7719758_1280", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   查找 System.Drawing.Bitmap 类型的本地化资源。
+        /// </summary>
         internal static System.Drawing.Bitmap qq_login_background {
             get {
                 object obj = ResourceManager.GetObject("qq_login_background", resourceCulture);

@@ -46,6 +46,12 @@ namespace day07_3_WMS系统_Antd_UI.Model
         //public List<Role> Roles { get; set; } = new List<Role>();
 
 
+        /// <summary>
+        /// 存头像相对路径  示例：/images/avatar/1.jpg
+        /// </summary>
+        public string AvatarPath { get; set; } //头像路径
+
+
 
         //重写ToString方法，方便输出用户信息
         public override string ToString()

@@ -20,5 +20,20 @@ namespace day07_3_WMS系统_Antd_UI.Service
         /// <returns></returns>
         bool Register(User user);
 
+        /// <summary>
+        /// 记住我
+        /// </summary>
+        /// <param name="user"></param>
+        /// <returns></returns>
+        void RememberMe(User user);
+
+        /// <summary>
+        /// 获取记住我的用户信息
+        /// </summary>
+        /// <returns></returns>
+        User GetRememberUser();
+        
+
+        
     }
 }

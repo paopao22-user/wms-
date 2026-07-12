@@ -1,7 +1,9 @@
-﻿using day07_3_WMS系统_Antd_UI.Model;
+﻿using day07_3_WMS系统_Antd_UI.Constants;
+using day07_3_WMS系统_Antd_UI.Model;
 using day07_3_WMS系统_Antd_UI.Model.DB;
 using day07_3_WMS系统_Antd_UI.Model.GlobalInfo;
 using day07_3_WMS系统_Antd_UI.Service;
+using day07_3_WMS系统_Antd_UI.ThreadLocalDb;
 using day07_3_WMS系统_Antd_UI.Utils;
 using Microsoft.VisualBasic.Logging;
 using System;
@@ -39,6 +41,8 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
              //myLog = new MyLog<UserServiceImpl>(); //实例化一个日志对象，来记录用户注册时的日志信息
         }
 
+        
+
 
         /// <summary>
         /// 登录方法，接收用户名和密码，返回一个布尔值表示登录是否成功
@@ -71,6 +75,10 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
                 {
                     //登录成功后，我们可以将用户id存储在全局变量里，供其他窗体使用
                     GlobalUser.Id = item.Id; //将用户id存储在全局变量里，供其他窗体使用
+
+                    //登录成功后，将user存放到ThreadLocal里，供其他窗体使用
+                    item.PassWord = GlobalUser.Password; //将没加密的密码存储在ThreadLocal里，供其他窗体使用
+                    UserDbContext.SaveUser(item);
 
                     return true;
                 }
@@ -121,6 +129,105 @@ namespace day07_3_WMS系统_Antd_UI.ServiceImpl
 
             //如果输入合法，模拟注册成功，实际应用中应该连接数据库保存用户信息
             return true;
+        }
+
+
+        /// <summary>
+        /// 记住我
+        /// </summary>
+        /// <param name="user"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public void RememberMe(User user)
+        {
+            if(user == null)
+            {
+                return;
+            }
+
+           
+
+            //对用户信息进行加密
+           string remUser = RememberMeUtil.EneryUser(user);
+
+            //File.Create(UserConstant.USER_REMEMBER_PATH);
+            //将用户信息写入txt文件里
+            using (StreamWriter sw = new StreamWriter(UserConstant.USER_REMEMBER_PATH))
+            {
+                sw.WriteLine(remUser);
+            }
+        }
+
+
+        /// <summary>
+        /// 获取记住我的用户信息
+        /// </summary>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public User GetRememberUser()
+        {
+
+
+            //先解析txt文件 RememberMeUtil.ParseUser
+            User user = new User();
+
+            try
+            {//先判断文件是否存在
+                if (!File.Exists(UserConstant.USER_REMEMBER_PATH))
+                {
+                    return null;
+                }
+
+                //读取txt文件，这里用streamreader
+                using (StreamReader sr = new StreamReader(UserConstant.USER_REMEMBER_PATH))
+                {
+                    while (true)
+                    {
+                            //如果读取到的不是最后一行返回false
+                            if (!sr.EndOfStream)
+                            {
+                                string str = sr.ReadLine();
+                                //读取到的字符串为空
+                                if (str == null)
+                                {
+                                    return null;
+                                }
+
+                                //解析txt文件为User对象，这里有out额外返回 过期时间
+                                user = RememberMeUtil.ParseUser(str, out DateTime dt);
+                                //如果返回对象为空
+                                if (user == null)
+                                {
+                                    return null;
+                                }
+
+                                //判断过期时间
+                                if (dt <= DateTime.Now)
+                                {
+                                    //过期了
+
+                                    //把文件信息删除掉
+                                    user = null; //先把user信息清空
+                                    sr.Dispose();
+                                    sr.Close();
+
+                                    File.Delete(UserConstant.USER_REMEMBER_PATH);//删除记住我txt文件
+                                    MyLog<UserServiceImpl>.LogWarn("删除了记住我文件"); //日志
+                                    return null;
+                                }
+                            }
+                            return user;
+                    }
+                   
+                }
+            }
+            catch
+            {
+                return null;
+            }
+
+            
+
         }
     }
 }

@@ -1,3 +1,4 @@
+using day07_3_WMS系统_Antd_UI.NewFrm;
 using day07_3_WMS系统_Antd_UI.Ui.Main;
 
 namespace day07_3_WMS系统_Antd_UI
@@ -34,8 +35,9 @@ namespace day07_3_WMS系统_Antd_UI
             if (result == DialogResult.OK) //表示登录成功，前面有this.DialogResult = DialogResult.OK;  result表示返回的当前状态，
                                            //前面设置过只有登录成功才会设置为OK，所以这里就表示登录成功了
             {
-                Application.Run(new FrmHome()); //TODO :这里要把FrmHome嵌入到FrmMain里面去
+                Application.Run(new FrmNewMain()); //TODO :这里要把FrmHome嵌入到FrmMain里面去
             }
+
         }
     }
 }
